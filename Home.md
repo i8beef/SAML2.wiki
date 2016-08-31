@@ -28,15 +28,16 @@ The SAML2 library will require several Web.config changes. One new section must 
 
 The <saml2> configuration section is split into several specific configuration areas
 
-||Element||Usage||
-|[<allowedAudienceUris>|AllowedAudienceUris Element]|Configures the SAML AudienceRestrictions values to use when generating assertions.|
-|[<serviceProvider>|ServiceProvider Element]|Configures the service provider information such as endpoints, SAML AuthnContexts, and NameIdFormats.|
-|[<identityProviders>|IdentityProviders Element]|Configures the identity providers to be used for federation. Can be as simple as defining the location of the IdP metadata, or provide access to overriding IdP metadata with custom values, etc.|
-|[<metadata>|MetadataElement]|(Optional) Configures various options used for metadata generation, such as contacts, organization information, requested attributes, etc.|
-|[<actions>|Actions Element]|(Optional) Allows for setting the actions to execute on successful SignOn or Logout. Custom actions can be created, or the defaults can be used.|
-|[<commonDomainCookie>|CommonDomainCookie Element]|(Optional) Configures Common Domain Cookie usage.|
-|[<assertionProfile>|AssertionProfile Element]|(Optional) Configures the assertion profile to use for validating SAML assertions. Custom assertion profiles can be created to provide additional validation in special circumstances.|
-|[<logging>|Logging Element]|(Optional) Configures the logging provider for the library. Multiple implementations are available, and additional ones can easily be created. By default, the built in NoLogging provider will be used.|
+| Element | Usage |
+| ------- | ----- |
+| [<allowedAudienceUris> | AllowedAudienceUris Element] | Configures the SAML AudienceRestrictions values to use when generating assertions. |
+| [<serviceProvider> | ServiceProvider Element] | Configures the service provider information such as endpoints, SAML AuthnContexts, and NameIdFormats. |
+| [<identityProviders> | IdentityProviders Element] | Configures the identity providers to be used for federation. Can be as simple as defining the location of the IdP metadata, or provide access to overriding IdP metadata with custom values, etc. |
+| [<metadata> | MetadataElement] | (Optional) Configures various options used for metadata generation, such as contacts, organization information, requested attributes, etc. |
+| [<actions> | Actions Element] | (Optional) Allows for setting the actions to execute on successful SignOn or Logout. Custom actions can be created, or the defaults can be used. |
+| [<commonDomainCookie> | CommonDomainCookie Element] | (Optional) Configures Common Domain Cookie usage. |
+| [<assertionProfile> | AssertionProfile Element] | (Optional) Configures the assertion profile to use for validating SAML assertions. Custom assertion profiles can be created to provide additional validation in special circumstances. |
+| [<logging> | Logging Element] | (Optional) Configures the logging provider for the library. Multiple implementations are available, and additional ones can easily be created. By default, the built in NoLogging provider will be used. |
 
 ### Examples
 
@@ -63,10 +64,11 @@ There is a caveat to keep in mind if using MVC / WebAPI. Both of these hand of r
 
 Once SAML2 is configured, and your service provider is registered with the identity providers, actually using it revolves around the three registered handlers: _Saml20SignonHandler_, _Saml20LogoutHandler_, and _Saml20MetadataHandler_. By default, these are registered at _/Login.ashx_, _/Logout.ashx_, and _/Metadata.ashx_.
 
-||Handler||Default Location||Use||
-|Saml20SignonHandler|/Login.ashx|Handles generating SAML authentication requests, and the response back from the identity provider.|
-|Saml20LogoutHandler|/Logout.ashx|Handles generating SAML logout requests for service provider initiated logouts, and processing of identity provider initiated logout requests.|
-|Saml20MetadataHandler|/Metadata.ashx|Handles generating service provider metadata files, which identity providers can import for quick setup.|
+| Handler | Default Location | Use |
+| ------- | ---------------- | --- |
+| Saml20SignonHandler | /Login.ashx | Handles generating SAML authentication requests, and the response back from the identity provider. |
+| Saml20LogoutHandler | /Logout.ashx | Handles generating SAML logout requests for service provider initiated logouts, and processing of identity provider initiated logout requests. |
+| Saml20MetadataHandler | /Metadata.ashx | Handles generating service provider metadata files, which identity providers can import for quick setup. |
 
 ### SignOn and Logout
 
@@ -74,7 +76,7 @@ The _Saml20SignonHandler_ will handle SSO (Singing SignOn), by generating SAML A
 
 The _Saml20LogoutHandler_ will handle SLO (Single LogOut), by generating SAML LogoutRequests and processing the response from the identity provider when received (Service Provider Initiated SLO). It will also handle Identity Provider Initiated SLO.
 
-Both handlers will execute [configurable Actions|Actions Element] after successful processing of a SAML request / response. By default, three actions will execute, but any custom actions can replace these, or be injected into process. *This is the recommended way to handle custom authentication needs.*
+Both handlers will execute [configurable Actions | Actions Element] after successful processing of a SAML request / response. By default, three actions will execute, but any custom actions can replace these, or be injected into process. *This is the recommended way to handle custom authentication needs.*
 
 [Default Authentication Process]
 [Custom Authentication Process]
