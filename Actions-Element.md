@@ -1,5 +1,3 @@
-# Actions Element
-
 The \<actions\> element specifies the actual actions to take after a successful SAML response has been received, or a logout has been triggered. Each Action has a LoginAction and LogoutAction, which are executed during those actions. There are four built in actions.
 
 | Action | Purpose |
