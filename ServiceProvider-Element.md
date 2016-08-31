@@ -5,12 +5,14 @@ The <serviceProvider> element contains the configuration information for the Ser
 The <serviceProvider> element has two attributes that are required:
 
 | Attribute | Use |
+| --------- | --- |
 | id | The ID of the Service Provider. This must match the Audience in AllowedAudienceUris within the Federation configuration section, and it must be a well formed URI. |
 | server | Specifies the URL of the Service Provider. Can be the same as ID. |
 
 The <serviceProvider> element can contain the following elements:
 
 | Element | Use |
+| ------- | --- |
 | <signingCertificate> | Configuration for finding the certificate for signing purposes. |
 | <endpoints> | Configures the various endpoints the service provider exposes. |
 | <nameIdFormats> | (Optional) Allows for specifying supported NameIDFormats the service provider supports. |
@@ -23,6 +25,7 @@ The <signingCertificate> element allows for specifying the certificate and store
 It allows the following attributes:
 
 | Attribute | Use |
+| --------- | --- |
 | findValue | The value to use when searching for the certificate using the designated x509FindType |
 | storeLocation | The certificate store location. Can be any of the values specified in the [StoreLocation](http://msdn.microsoft.com/en-us/library/system.security.cryptography.x509certificates.storelocation.aspx) enumeration. Typically, "LocalMachine". |
 | storeName | The certificate store name. Can be any of the values specified in the [StoreName](http://msdn.microsoft.com/en-us/library/system.security.cryptography.x509certificates.storename.aspx) enumeration. Typically, "My". |
@@ -44,6 +47,7 @@ The <endpoints> element configures the service provider endpoints. This element 
 Each <endpoint> has the following required attributes:
 
 | Attribute | Use |
+| --------- | --- |
 | type | Determine the function of the endpoint, and must be one of "SignOn", "Logout" or "Metadata". One ServiceEndpoint of each type must be present. |
 | localpath | The address at which the endpoint is located. These should match the locations of the handlers for each type. |
 | redirectUrl | The default URL to redirect to after the handler is done executing. |
@@ -54,6 +58,7 @@ Each <endpoint> has the following required attributes:
 The <nameIdFormats> element is an optional element which allows for specifying the NameIdFormats the ServiceProvider supports. It has the following attribute:
 
 | Attribute | Use |
+| --------- | --- |
 | allowCreate | Controls the "AllowCreate" attribute on SAML requests, which may be required for some implementations. True / false value. |
 
 Note, that while multiple NameIdFormats can be added to this list, only the first is ever sent as part of an AuthnRequest (limitation of the OASIS SAML2 Specification). Other specified NameIdFormats will be output during Metadata creation as the specification allows. Most providers that require this in the AuthnRequest will specify a NameIdFormat to use.
@@ -74,6 +79,7 @@ To add NameIdFormats to the collection, use the following syntax:
 The following NameIdFormats are available as per the OASIS SAML2 Specification:
 
 | NameIdFormat |
+| ------------ |
 | urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified |
 | urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress |
 | urn:oasis:names:tc:SAML:1.1:nameid-format:X509SubjectName |
@@ -90,6 +96,7 @@ The <authenticationContexts> element is an optional element which allows for the
 The <authenticationContexts> element exposes the following attribute:
 
 | Attribute | Use |
+| --------- | --- |
 | comparison | Specifies the comparison method used to evaluate the requested context classes or statements, one |
 
 of "exact", "minimum", "maximum", or "better". The default is "exact", if omitted.|
