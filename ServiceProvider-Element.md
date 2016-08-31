@@ -1,26 +1,26 @@
 # ServiceProvider Element
 
-The <serviceProvider> element contains the configuration information for the Service Provider. It specifies the ID, server, and <endpoints> for the Service Provider. It also can specify nameIdFormats, authnContexts for SAML RequestedAuthnContexts, etc., which may be necessary for some Identity Providers.
+The \<serviceProvider\> element contains the configuration information for the Service Provider. It specifies the ID, server, and \<endpoints\> for the Service Provider. It also can specify nameIdFormats, authnContexts for SAML RequestedAuthnContexts, etc., which may be necessary for some Identity Providers.
 
-The <serviceProvider> element has two attributes that are required:
+The \<serviceProvider\> element has two attributes that are required:
 
 | Attribute | Use |
 | --------- | --- |
 | id | The ID of the Service Provider. This must match the Audience in AllowedAudienceUris within the Federation configuration section, and it must be a well formed URI. |
 | server | Specifies the URL of the Service Provider. Can be the same as ID. |
 
-The <serviceProvider> element can contain the following elements:
+The \<serviceProvider\> element can contain the following elements:
 
 | Element | Use |
 | ------- | --- |
-| <signingCertificate> | Configuration for finding the certificate for signing purposes. |
-| <endpoints> | Configures the various endpoints the service provider exposes. |
-| <nameIdFormats> | (Optional) Allows for specifying supported NameIDFormats the service provider supports. |
-| <authenticationContexts> | (Optional) Allows for configuration of AuthnContexts the service provider supports. |
+| \<signingCertificate\> | Configuration for finding the certificate for signing purposes. |
+| \<endpoints\> | Configures the various endpoints the service provider exposes. |
+| \<nameIdFormats\> | (Optional) Allows for specifying supported NameIDFormats the service provider supports. |
+| \<authenticationContexts\> | (Optional) Allows for configuration of AuthnContexts the service provider supports. |
 
 ## SigningCertificate
 
-The <signingCertificate> element allows for specifying the certificate and store on the hosting server from which to pull the certificate used for signing / encryption, etc.
+The \<signingCertificate\> element allows for specifying the certificate and store on the hosting server from which to pull the certificate used for signing / encryption, etc.
 
 It allows the following attributes:
 
@@ -33,18 +33,17 @@ It allows the following attributes:
 
 It is important to note that the application **must** have access to the private key of the certificate in the key store. This can be done from _mmc.exe_ and the Certificates snap-in. The private key permissions must be set to allow Read permissions for the identity the App Pool is running under. On IIS7+, this could be the IIS_IUSRS group if you are not running the App Pool under a different identity.
 
-<pre>  <saml2>
-    <serviceProvider id="urn:SPName" server="https://www.example.com">
-      <signingCertificate findValue="CN=MySamlSigningCert" storeLocation="LocalMachine" storeName="My" x509FindType="FindBySubjectDistinguishedName" />
-    </serviceProvider>
-  </saml2>
-</pre>
+    <saml2>
+        <serviceProvider id="urn:SPName" server="https://www.example.com">
+        <signingCertificate findValue="CN=MySamlSigningCert" storeLocation="LocalMachine" storeName="My" x509FindType="FindBySubjectDistinguishedName" />
+        </serviceProvider>
+    </saml2>
 
 ## Endpoints
 
-The <endpoints> element configures the service provider endpoints. This element must always have three <endpoint> elements defined: SignOnEndpoint, LogoutEndpoint, and Metdata endpoint.
+The \<endpoints\> element configures the service provider endpoints. This element must always have three \<endpoint\> elements defined: SignOnEndpoint, LogoutEndpoint, and Metdata endpoint.
 
-Each <endpoint> has the following required attributes:
+Each \<endpoint\> has the following required attributes:
 
 | Attribute | Use |
 | --------- | --- |
@@ -55,7 +54,7 @@ Each <endpoint> has the following required attributes:
 
 ## NameIdFormats
 
-The <nameIdFormats> element is an optional element which allows for specifying the NameIdFormats the ServiceProvider supports. It has the following attribute:
+The \<nameIdFormats\> element is an optional element which allows for specifying the NameIdFormats the ServiceProvider supports. It has the following attribute:
 
 | Attribute | Use |
 | --------- | --- |
@@ -65,16 +64,15 @@ Note, that while multiple NameIdFormats can be added to this list, only the firs
 
 To add NameIdFormats to the collection, use the following syntax:
 
-<pre>  <saml2>
-    <serviceProvider id="urn:SPName" server="https://www.example.com">
-      ...
-      <nameIdFormats allowCreate="true">
-        <add format="urn:oasis:names:tc:SAML:2.0:nameid-format:transient"/>
-      </nameIdFormats>
-      ...
-    </serviceProvider>
-  </saml2>
-</pre>
+    <saml2>
+        <serviceProvider id="urn:SPName" server="https://www.example.com">
+        ...
+        <nameIdFormats allowCreate="true">
+            \<add format="urn:oasis:names:tc:SAML:2.0:nameid-format:transient"/>
+        </nameIdFormats>
+        ...
+        </serviceProvider>
+    </saml2>
 
 The following NameIdFormats are available as per the OASIS SAML2 Specification:
 
@@ -91,9 +89,9 @@ The following NameIdFormats are available as per the OASIS SAML2 Specification:
 
 ## AuthenticationContexts
 
-The <authenticationContexts> element is an optional element which allows for the Service Provider to specify the authentication contexts that it will accept from the Identity Provider. This controls the "RequestedAuthnContext" element of the SAML request, and may be required by some implementations.
+The \<authenticationContexts\> element is an optional element which allows for the Service Provider to specify the authentication contexts that it will accept from the Identity Provider. This controls the "RequestedAuthnContext" element of the SAML request, and may be required by some implementations.
 
-The <authenticationContexts> element exposes the following attribute:
+The \<authenticationContexts\> element exposes the following attribute:
 
 | Attribute | Use |
 | --------- | --- |
@@ -103,13 +101,12 @@ of "exact", "minimum", "maximum", or "better". The default is "exact", if omitte
 
 To add AuthnContexts to the collection, use the following syntax:
 
-<pre>  <saml2>
-    <serviceProvider id="urn:SPName" server="https://www.example.com">
-      ...
-      <authenticationContexts comparison="Exact">
-        <add context="urn:oasis:names:tc:SAML:2.0:ac:classes:PasswordProtectedTransport" referenceType="AuthnContextClassRef"/>
-      </authenticationContexts>
-      ...
-    </serviceProvider>
-  </saml2>
-</pre>
+    <saml2>
+        <serviceProvider id="urn:SPName" server="https://www.example.com">
+        ...
+        <authenticationContexts comparison="Exact">
+            <add context="urn:oasis:names:tc:SAML:2.0:ac:classes:PasswordProtectedTransport" referenceType="AuthnContextClassRef"/>
+        </authenticationContexts>
+        ...
+        </serviceProvider>
+    </saml2>
