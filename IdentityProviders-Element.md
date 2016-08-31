@@ -111,6 +111,7 @@ Each element defines the following attributes:
 The \<persistentPseudonym\> element allows for specifying a mapper for \<Subjects\> that use the "persistent" NameIDFormat. This is useful for when the "username" used by your MembershipProvider different from the value returned in the \<Subject\> element of a SAML response, and allows for converting that value to the local equivalent.
 
 | Attribute | Use |
+| --------- | --- |
 | mapper | Allows for setting the assembly qualified name of a _IPersistentPseudonymMapper_ that will handle translations between the returned persistent NameID SAML Subject and local equivalents. |
 
 # Examples
