@@ -1,5 +1,3 @@
-# ServiceProvider Element
-
 The \<serviceProvider\> element contains the configuration information for the Service Provider. It specifies the ID, server, and \<endpoints\> for the Service Provider. It also can specify nameIdFormats, authnContexts for SAML RequestedAuthnContexts, etc., which may be necessary for some Identity Providers.
 
 The \<serviceProvider\> element has two attributes that are required:
