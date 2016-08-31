@@ -1,5 +1,3 @@
-# Metadata Element
-
 The \<metadata\> element allows for configuration of additional information used in metadata file generation.
 
 The \<metadata\> element exposes the following attributes.
