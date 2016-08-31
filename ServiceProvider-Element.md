@@ -95,9 +95,7 @@ The \<authenticationContexts\> element exposes the following attribute:
 
 | Attribute | Use |
 | --------- | --- |
-| comparison | Specifies the comparison method used to evaluate the requested context classes or statements, one |
-
-of "exact", "minimum", "maximum", or "better". The default is "exact", if omitted.|
+| comparison | Specifies the comparison method used to evaluate the requested context classes or statements, one of "exact", "minimum", "maximum", or "better". The default is "exact", if omitted.|
 
 To add AuthnContexts to the collection, use the following syntax:
 
