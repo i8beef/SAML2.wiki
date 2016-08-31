@@ -30,7 +30,7 @@ The <saml2> configuration section is split into several specific configuration a
 
 | Element | Usage |
 | ------- | ----- |
-| [<AllowedAudienceUris Element>](AllowedAudienceUris Element) | Configures the SAML AudienceRestrictions values to use when generating assertions. |
+| [<allowedAudienceUris>](AllowedAudienceUris Element) | Configures the SAML AudienceRestrictions values to use when generating assertions. |
 | [<serviceProvider> | ServiceProvider Element] | Configures the service provider information such as endpoints, SAML AuthnContexts, and NameIdFormats. |
 | [<identityProviders> | IdentityProviders Element] | Configures the identity providers to be used for federation. Can be as simple as defining the location of the IdP metadata, or provide access to overriding IdP metadata with custom values, etc. |
 | [<metadata> | MetadataElement] | (Optional) Configures various options used for metadata generation, such as contacts, organization information, requested attributes, etc. |
