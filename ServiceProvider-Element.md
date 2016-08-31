@@ -68,7 +68,7 @@ To add NameIdFormats to the collection, use the following syntax:
         <serviceProvider id="urn:SPName" server="https://www.example.com">
         ...
         <nameIdFormats allowCreate="true">
-            \<add format="urn:oasis:names:tc:SAML:2.0:nameid-format:transient"/>
+            <add format="urn:oasis:names:tc:SAML:2.0:nameid-format:transient"/>
         </nameIdFormats>
         ...
         </serviceProvider>
