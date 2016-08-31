@@ -1,4 +1,4 @@
-The actions to execute after a successful federated SignOn or Logout can be customized as necessary to accommodate special use cases. Understanding the [Default Authentication Process](/wikipage?title=Default%20Authentication%20Process&referringTitle=Custom%20Authentication%20Process) is a good idea before extending this process.
+The actions to execute after a successful federated SignOn or Logout can be customized as necessary to accommodate special use cases. Understanding the [Default Authentication Process](Default Authentication Process) is a good idea before extending this process.
 
 The most common use case is to replace the _FormsAuthenticationAction_ with a custom implementation. For instance, if the identity provider does not provide a NameIDFormat which can be easily mapped to a local user, but does provide attributes that are, then the _FormsAuthenticationAction_ can be replaced with a custom _MyAuthenticationAction_.
 
@@ -71,7 +71,7 @@ Creating a new action is as simple as inheriting from _SAML2.Actions.IAction_ an
 
 ## Replacing Action in Configuration
 
-To enable the custom authentication action instead of the _FormsAuthenticationAction_, the [\<actions\>](/wikipage?title=Actions%20Element&referringTitle=Custom%20Authentication%20Process) element must be added / modified to override the defaults.
+To enable the custom authentication action instead of the _FormsAuthenticationAction_, the [\<actions\>](Actions Element) element must be added / modified to override the defaults.
 
     <saml2>
         ...
