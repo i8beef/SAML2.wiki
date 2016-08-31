@@ -79,6 +79,7 @@ The _Saml20LogoutHandler_ will handle SLO (Single LogOut), by generating SAML Lo
 Both handlers will execute [configurable Actions](Actions Element) after successful processing of a SAML request / response. By default, three actions will execute, but any custom actions can replace these, or be injected into process. *This is the recommended way to handle custom authentication needs.*
 
 [Default Authentication Process](Default Authentication Process)
+
 [Custom Authentication Process](Custom Authentication Process)
 
 ### Metadata
