@@ -8,9 +8,9 @@ or any other valid URI here as well).
 
 Example:  
 
-  <saml2>
-    ...
-    <allowedAudienceUris>
-      <audience uri="http://www.example.com" />
-    </allowedAudienceUris>
-  </saml2>
+   <saml2>
+     ...
+     <allowedAudienceUris>
+       <audience uri="http://www.example.com" />
+     </allowedAudienceUris>
+   </saml2>
