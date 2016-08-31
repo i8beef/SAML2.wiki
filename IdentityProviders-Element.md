@@ -1,6 +1,6 @@
 The \<identityProviders\> element specifies configuration information for the Identity Providers. The minimal configuration for this element specifies the directory in which the metadata of the federation partners can be found, but other elements are exposed to allow for overriding the metadata.
 
-In addition, automatic fetching of identity provider metadata at application start can be configured using the optional [Metadata Fetcher Module](/wikipage?title=Metadata%20Fetcher%20Module&referringTitle=IdentityProviders%20Element).
+In addition, automatic fetching of identity provider metadata at application start can be configured using the optional [Metadata Fetcher Module](Metadata Fetcher Module).
 
 The \<identityProviders\> element exposes the following attributes:
 
