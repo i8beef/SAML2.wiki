@@ -37,6 +37,14 @@ It is important to note that the application **must** have access to the private
         </serviceProvider>
     </saml2>
 
+### Note on signing certificates
+
+Please not that certificates must explicitly be made for signing purposes when they are created. You cannot, for instance, simply reuse most SSL certs for signing purposes. You can use the Microsoft makecert command to generate this and install it to your local machine store. Remember to grant access to the private key in _mmc.exe_ after adding the key.
+
+    makecert -r -pe -n "CN=your.site.com" -b 01/01/2014 -e 01/01/2030 -eku 1.3.6.1.5.5.7.3.3 -sky signature -ss my -sr localmachine
+
+Read up on what all the params mean here: [http://msdn.microsoft.com/en-us/library/bfsktky3](http://msdn.microsoft.com/en-us/library/bfsktky3)
+
 ## Endpoints
 
 The \<endpoints\> element configures the service provider endpoints. This element must always have three \<endpoint\> elements defined: SignOnEndpoint, LogoutEndpoint, and Metdata endpoint.
