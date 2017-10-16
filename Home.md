@@ -30,14 +30,14 @@ The <saml2> configuration section is split into several specific configuration a
 
 | Element | Usage |
 | ------- | ----- |
-| [\<allowedAudienceUris\>](AllowedAudienceUris Element) | Configures the SAML AudienceRestrictions values to use when generating assertions. |
-| [\<serviceProvider\>](ServiceProvider Element) | Configures the service provider information such as endpoints, SAML AuthnContexts, and NameIdFormats. |
-| [\<identityProviders\>](IdentityProviders Element) | Configures the identity providers to be used for federation. Can be as simple as defining the location of the IdP metadata, or provide access to overriding IdP metadata with custom values, etc. |
-| [\<metadata\>](MetadataElement) | (Optional) Configures various options used for metadata generation, such as contacts, organization information, requested attributes, etc. |
-| [\<actions\>](Actions Element) | (Optional) Allows for setting the actions to execute on successful SignOn or Logout. Custom actions can be created, or the defaults can be used. |
-| [\<commonDomainCookie\>](CommonDomainCookie Element) | (Optional) Configures Common Domain Cookie usage. |
+| [\<allowedAudienceUris\>](AllowedAudienceUris-Element) | Configures the SAML AudienceRestrictions values to use when generating assertions. |
+| [\<serviceProvider\>](ServiceProvider-Element) | Configures the service provider information such as endpoints, SAML AuthnContexts, and NameIdFormats. |
+| [\<identityProviders\>](IdentityProviders-Element) | Configures the identity providers to be used for federation. Can be as simple as defining the location of the IdP metadata, or provide access to overriding IdP metadata with custom values, etc. |
+| [\<metadata\>](Metadata-Element) | (Optional) Configures various options used for metadata generation, such as contacts, organization information, requested attributes, etc. |
+| [\<actions\>](Actions-Element) | (Optional) Allows for setting the actions to execute on successful SignOn or Logout. Custom actions can be created, or the defaults can be used. |
+| [\<commonDomainCookie\>](CommonDomainCookie-Element) | (Optional) Configures Common Domain Cookie usage. |
 | [\<assertionProfile\>](AssertionProfile Element) | (Optional) Configures the assertion profile to use for validating SAML assertions. Custom assertion profiles can be created to provide additional validation in special circumstances. |
-| [\<logging\>](Logging Element) | (Optional) Configures the logging provider for the library. Multiple implementations are available, and additional ones can easily be created. By default, the built in NoLogging provider will be used. |
+| [\<logging\>](Logging-Element) | (Optional) Configures the logging provider for the library. Multiple implementations are available, and additional ones can easily be created. By default, the built in NoLogging provider will be used. |
 
 ### Examples
 
