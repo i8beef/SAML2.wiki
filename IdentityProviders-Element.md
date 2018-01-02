@@ -29,7 +29,7 @@ Each identity provider has the following attributes:
 | name | (Optional) Contains a human-readable name for the federation partner. The name will replace the federation partner’s id, in cases where it is necessary to present the user with a choice of federation partners. |
 | allowUnsolicitedResponses | (Optional) Set this value to true if unsolicited responses should be allowed, for instance to allow for IDP initiated sign on. |
 | omitAssertionSignatureCheck | (Optional) Set this value to true if for some reason you do not wish the signature of the assertions from this IdP to be checked (for example if assertions are not signed). |
-| forceAuthn | (Optional) Force authentication on each AuthnRequest. |
+| forceAuth | (Optional) Force authentication on each AuthnRequest. |
 | isPassive | (Optional) AuthnRequests are passive. |
 
 In addition, each identity provider can contain the following elements to further override default behaviors and metadata files.
